@@ -3,9 +3,13 @@
 Fade content out at its edges, in SwiftUI and UIKit. The fades are eased and change only opacity, so they work over any background.
 
 #### Supported Platforms
-<img src="https://stefkors.com/api/platform/index.svg?os=macos,ios" alt="Supported platforms: macOS and iOS" />
+<img src="https://stefkors.com/api/platform/index.svg?os=macos,ios,ipados,tvos,watchos,visionos" alt="Supported platforms: macOS, iOS, iPadOS, tvOS, watchOS and visionOS" />
 
-iOS 17+ and macOS 14+. `scrollFadeMask` needs iOS 18 or macOS 15, and the UIKit views are iOS only.
+| | iOS, iPadOS, Mac Catalyst | macOS | tvOS | watchOS | visionOS |
+| --- | --- | --- | --- | --- | --- |
+| `fadeMask` | 17 | 14 | 17 | 10 | 1 |
+| `scrollFadeMask` | 18 | 15 | 18 | 11 | 2 |
+| UIKit views | 17 | No | 17 | No | 1 |
 
 ![Text, a card with a shadow, and a square, each fading out over a colorful background](preview.png)
 
@@ -67,7 +71,7 @@ List(items) { ItemRow(item: $0) }
     .scrollFadeMask(alignment: .bottom, size: 60, isEnabled: !isEditing)
 ```
 
-On iOS 17 and macOS 14, use `fadeMask` and set its edges from your own scroll state.
+On systems older than those in the table above, use `fadeMask` and set its edges from your own scroll state.
 
 ### Animation
 
@@ -86,7 +90,7 @@ Text(article)
 | `FadingLabel` | Single-line label that fades its tail instead of showing "…", in both text directions |
 | `FadingScrollView` | Horizontal scroll view that fades a side while there is more content that way |
 | `VerticalFadeView` | Container that fades its subviews at the top and bottom |
-| `EdgeFadeOverlay` | Fades content into one solid color. Cheaper than a mask while scrolling, but not for other backgrounds |
+| `EdgeFadeOverlay` | Fades content into one solid color. Cheaper than a mask while scrolling, but not for other backgrounds, such as visionOS glass |
 
 ```swift
 import FadeMask
@@ -121,8 +125,10 @@ UIView.animate(withDuration: 0.3) {
 swift test
 ```
 
-The UIKit tests need a simulator:
+`swift test` runs on the Mac, without the UIKit views. For those, and for the other platforms, use a simulator:
 
 ```bash
 xcodebuild test -scheme FadeMask -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
+
+The tests don't run on Mac Catalyst, which can't test UIKit code without a host app.

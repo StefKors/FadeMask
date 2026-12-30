@@ -1,4 +1,4 @@
-#if os(iOS)
+#if canImport(UIKit) && !os(watchOS)
 import UIKit
 
 /// A single-line label that fades its tail instead of truncating with "…".

@@ -30,7 +30,7 @@ extension EdgeProgress {
     }
 }
 
-@available(iOS 18, macOS 15, *)
+@available(iOS 18, macOS 15, tvOS 18, watchOS 11, visionOS 2, *)
 struct ScrollFadeModifier: ViewModifier {
     private struct ScrollState: Equatable {
         var progress: EdgeProgress

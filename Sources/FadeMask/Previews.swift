@@ -106,7 +106,7 @@ private struct SwitchingDemo: View {
     SwitchingDemo()
 }
 
-@available(iOS 18, macOS 15, *)
+@available(iOS 18, macOS 15, tvOS 18, watchOS 11, visionOS 2, *)
 #Preview("Scroll view") {
     ScrollView {
         LazyVStack(spacing: 12) {

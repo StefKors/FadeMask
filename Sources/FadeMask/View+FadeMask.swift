@@ -54,15 +54,15 @@ extension View {
     /// that end or when everything fits. Apply it directly to a `ScrollView`, `List` or other
     /// scrollable view.
     ///
-    /// On iOS 17 and macOS 14, use ``fadeMask(alignment:size:startingAt:isEnabled:)`` and control its
-    /// edges yourself.
+    /// On older systems, use ``fadeMask(alignment:size:startingAt:isEnabled:)`` and control its edges
+    /// yourself.
     ///
     /// - Parameters:
     ///   - alignment: Edges that may fade. Only those the view can scroll towards do.
     ///   - size: Length of the fade, in points.
     ///   - startingAt: Fully transparent space between the edge and the fade, in points.
     ///   - isEnabled: Whether the view fades.
-    @available(iOS 18, macOS 15, *)
+    @available(iOS 18, macOS 15, tvOS 18, watchOS 11, visionOS 2, *)
     public func scrollFadeMask(
         alignment: Edge.Set = .all,
         size: CGFloat = 24,

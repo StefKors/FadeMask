@@ -1,4 +1,4 @@
-#if os(iOS)
+#if canImport(UIKit) && !os(watchOS)
 import UIKit
 
 /// A container that fades its subviews out at the top and bottom.

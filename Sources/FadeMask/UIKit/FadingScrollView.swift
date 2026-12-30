@@ -1,4 +1,4 @@
-#if os(iOS)
+#if canImport(UIKit) && !os(watchOS)
 import UIKit
 
 /// A horizontal scroll view whose sides fade while there is more content that way.

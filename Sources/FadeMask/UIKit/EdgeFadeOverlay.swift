@@ -1,4 +1,4 @@
-#if os(iOS)
+#if canImport(UIKit) && !os(watchOS)
 import UIKit
 
 /// An overlay that fades content into a solid background color, from clear at the top to solid just
@@ -10,20 +10,35 @@ public final class EdgeFadeOverlay: UIView {
     /// How much of the height the fade takes up. The rest is solid.
     private static let fadedPart: CGFloat = 0.48
 
+    private static var defaultColor: UIColor {
+        #if os(tvOS)
+        // tvOS has no `systemBackground`.
+        UIColor { $0.userInterfaceStyle == .dark ? .black : .white }
+        #else
+        .systemBackground
+        #endif
+    }
+
     /// The background color to fade into. Dynamic colors follow the view's traits.
     public var color: UIColor { didSet { restyle() } }
 
     public override class var layerClass: AnyClass { CAGradientLayer.self }
     private var gradient: CAGradientLayer { layer as! CAGradientLayer }
 
-    public init(color: UIColor = .systemBackground) {
+    public init(color: UIColor) {
         self.color = color
         super.init(frame: .zero)
         configure()
     }
 
+    /// Fades into the system background color.
+    @available(visionOS, unavailable, message: "The system background is transparent on visionOS. Pass a color, or use VerticalFadeView over glass.")
+    public convenience init() {
+        self.init(color: Self.defaultColor)
+    }
+
     public required init?(coder: NSCoder) {
-        color = .systemBackground
+        color = Self.defaultColor
         super.init(coder: coder)
         configure()
     }

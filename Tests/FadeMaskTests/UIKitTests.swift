@@ -1,4 +1,4 @@
-#if os(iOS)
+#if canImport(UIKit) && !os(watchOS)
 import Testing
 import UIKit
 @testable import FadeMask
@@ -35,6 +35,8 @@ struct FadingLabelTests {
     private func makeLabel(_ text: String) -> FadingLabel {
         let label = FadingLabel(frame: CGRect(x: 0, y: 0, width: 100, height: 20))
         label.fitsAlignment = .center
+        // The default size differs per platform.
+        label.font = .systemFont(ofSize: 17)
         label.text = text
         label.layoutIfNeeded()
         return label
@@ -77,6 +79,7 @@ struct FadingLabelTests {
             let narrow = makeLabel(text)
             narrow.mask = nil
             let wide = UILabel()
+            wide.font = narrow.font
             wide.text = text
             wide.sizeToFit()
             wide.frame.size.height = 20
@@ -298,6 +301,12 @@ struct EdgeFadeOverlayTests {
         #expect(try colors(overlay).last == UIColor.red.cgColor)
         #expect(!overlay.isUserInteractionEnabled)
     }
+
+    #if !os(visionOS)
+    @Test func hasASolidDefaultColor() throws {
+        #expect(try colors(EdgeFadeOverlay()).last?.alpha == 1)
+    }
+    #endif
 
     @Test func keepsTheOpacityOfTranslucentColors() throws {
         let overlay = EdgeFadeOverlay(color: .red.withAlphaComponent(0.5))
